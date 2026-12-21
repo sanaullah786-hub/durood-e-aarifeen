@@ -10,127 +10,89 @@
 <style>
 @font-face{font-family:"NastaliqLocal";font-weight:400;src:url("fonts/nastaliq-400.woff2") format("woff2")}
 @font-face{font-family:"NastaliqLocal";font-weight:700;src:url("fonts/nastaliq-700.woff2") format("woff2")}
-:root{--gold1:#fff0a8;--gold2:#e9b93c;--gold3:#a8741a}
+:root{--g1:#e8b52a;--g2:#b9810f;--g3:#7d4d02}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{height:100%;margin:0;overflow:hidden;background:#1a120a}
 body{background:radial-gradient(ellipse at 50% 30%,#3a2814,#120c06 80%);font-family:"NastaliqLocal","Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;touch-action:pan-y}
-.gold{background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 45%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #0006)}
+/* gold ink (deep gold so it reads on white paper) */
+.gold{background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 
-/* ---- book on the table ---- */
-#book{position:fixed;inset:0;padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)) 20px;perspective:1800px}
+#book{position:fixed;inset:0;padding:calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) 16px;perspective:1800px}
 #frame{position:relative;width:100%;height:100%}
-/* paper sides: stacked page edges on left and bottom */
-#stack{position:absolute;inset:0;border-radius:3px;background:#efe5c8;
-  box-shadow:-1px 1px 0 #cdbf9a,-2px 2px 0 #f3ead0,-3px 3px 0 #cdbf9a,-4px 4px 0 #f3ead0,-5px 5px 0 #cdbf9a,-6px 6px 0 #efe5c8,-7px 7px 0 #b9a97f,-8px 9px 14px #000c}
-/* sheets */
-.sheet{position:absolute;inset:0;transform-origin:right center;transform:rotateY(0deg);backface-visibility:hidden;border-radius:3px;overflow:hidden;will-change:transform}
+#stack{position:absolute;inset:0;border-radius:3px;background:#fffdf7;
+  box-shadow:-1px 1px 0 #d8cdb0,-2px 2px 0 #fffdf7,-3px 3px 0 #d8cdb0,-4px 4px 0 #fffdf7,-5px 5px 0 #d8cdb0,-6px 6px 0 #fffdf7,-7px 7px 0 #c6b88f,-8px 9px 14px #000c}
+.sheet{position:absolute;inset:0;transform-origin:right center;transform:rotateY(0deg);backface-visibility:hidden;border-radius:3px;overflow:hidden;will-change:transform;background:#fffdf7}
 .sheet.gone{visibility:hidden}
-.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:linear-gradient(270deg,#000 0%,#000a 100%);opacity:calc(var(--a,0)*.55)}
-.page{position:absolute;inset:0;padding:16px 10px;overflow:hidden;
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:linear-gradient(270deg,#000 0%,#000a 100%);opacity:calc(var(--a,0)*.5)}
+
+/* ---- white paper page ---- */
+.page{position:absolute;inset:0;overflow:hidden;
   background:
-   radial-gradient(ellipse at 20% 10%,#ffffff1c,transparent 55%),
-   radial-gradient(ellipse at 85% 95%,#00000066,transparent 60%),
-   repeating-linear-gradient(0deg,#ffffff06 0 2px,#00000008 2px 4px),
-   radial-gradient(circle at 50% 40%,var(--p1),var(--p2) 85%);
-  box-shadow:inset 0 0 40px #000a,inset -14px 0 18px -10px #0009}
-.page::before{content:"";position:absolute;inset:7px;border:2.5px solid var(--gold2);border-radius:4px;pointer-events:none;box-shadow:0 0 6px #e9b93c66}
-.page::after{content:"";position:absolute;inset:14px;border:1px solid var(--gold3);border-radius:2px;pointer-events:none}
-.t-emerald{--p1:#0b4a34;--p2:#06281c}
-.t-maroon{--p1:#7a1630;--p2:#3d0a18}
-.t-navy{--p1:#173a73;--p2:#0a1c3d}
-.t-plum{--p1:#4d2a74;--p2:#24113d}
-.corner{position:absolute;font-size:20px;line-height:1;font-family:sans-serif;z-index:2}
-.c1{top:2px;right:3px}.c2{top:2px;left:3px}.c3{bottom:2px;right:3px}.c4{bottom:2px;left:3px}
-.inner{position:relative;z-index:1;padding:14px 8px;height:100%;display:flex;flex-direction:column;justify-content:center}
-/* durood lines */
-.line{border-bottom:1.3px solid #e9b93c88;padding:6px 4px 0;line-height:2.35;text-align:justify;text-align-last:justify;font-weight:700;min-height:2.3em}
-.line.c{text-align:center;text-align-last:center}
-.line.last{border-bottom:0}
-.line.small{font-size:.66em}
+   radial-gradient(ellipse at 18% 8%,#ffffff,transparent 60%),
+   radial-gradient(ellipse at 90% 100%,var(--tint2),transparent 55%),
+   repeating-linear-gradient(0deg,#00000004 0 2px,#ffffff08 2px 4px),
+   radial-gradient(circle at 50% 45%,#fffefb,#f8f1de 100%);
+  box-shadow:inset -14px 0 18px -10px #0004,inset 0 0 28px #8a6a2a22}
+.page::before{content:"";position:absolute;inset:6px;border:4px solid var(--acc);border-radius:5px;pointer-events:none}
+.page::after{content:"";position:absolute;inset:13px;border:1.6px solid var(--g2);border-radius:2px;pointer-events:none}
+.t-emerald{--acc:#0c7a55;--tint:#0c7a5518;--tint2:#0c7a5530}
+.t-maroon{--acc:#9b1f42;--tint:#9b1f4216;--tint2:#9b1f4230}
+.t-navy{--acc:#1d4a95;--tint:#1d4a9516;--tint2:#1d4a9530}
+.t-plum{--acc:#6a3a9c;--tint:#6a3a9c16;--tint2:#6a3a9c30}
+.corner{position:absolute;font-size:18px;line-height:1;font-family:sans-serif;z-index:2;color:var(--acc)}
+.c1{top:1px;right:2px}.c2{top:1px;left:2px}.c3{bottom:1px;right:2px}.c4{bottom:1px;left:2px}
+.inner{position:absolute;inset:20px 18px;overflow:hidden;display:flex;flex-direction:column}
+/* ruled lines filled by text */
+.txt{flex:1;--lh:60px;line-height:var(--lh);
+  background-image:linear-gradient(to bottom,transparent calc(var(--lh)*.93 - 1.2px),#b9810f99 calc(var(--lh)*.93 - 1.2px),#b9810f99 calc(var(--lh)*.93),transparent calc(var(--lh)*.93));
+  background-size:100% var(--lh)}
+.ink{display:block;text-align:justify;text-align-last:center;font-weight:700;line-height:inherit}
+.bs{display:block;text-align:center;text-align-last:center}
+.sep{font-family:sans-serif;font-size:.5em;color:var(--acc);-webkit-text-fill-color:var(--acc)}
 /* cover */
-.cover{text-align:center;justify-content:space-evenly}
+.cover{align-items:center;justify-content:space-evenly;text-align:center}
 .orn{font-family:sans-serif;letter-spacing:8px;font-size:16px}
-.bsm{font-size:1.1em;line-height:2.2}
-.logo{width:min(62vw,300px);margin:0 auto;filter:drop-shadow(0 4px 10px #000a)}
+.logo{width:min(66vw,320px);filter:drop-shadow(0 4px 8px #0005)}
 .logo svg{width:100%;height:auto;display:block}
-.en{font-family:Amiri,serif;font-size:1.15em;letter-spacing:4px;direction:ltr}
-.frame{border:1.5px solid var(--gold2);border-radius:10px;padding:10px 10px;margin:0 6px;background:#0000002e}
-.sm{font-size:.8em;line-height:2.2}
-.ar{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.15em;display:block;text-align:center;line-height:2.1}
+.en{font-family:Amiri,serif;font-size:1.2em;letter-spacing:4px;direction:ltr;font-weight:700}
+.frame{border:2px solid var(--acc);border-radius:10px;padding:8px 10px;background:var(--tint);width:100%}
+.ar{font-family:"Amiri","Noto Naskh Arabic",serif;display:block;text-align:center;line-height:2.1;font-weight:700}
 /* fazail */
-.h{text-align:center;font-size:1.3em;font-weight:700;line-height:2.2}
-.bar{height:3px;margin:2px auto 8px;width:70%;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
-.item{border:1.3px solid #e9b93c99;border-radius:10px;padding:8px 12px;margin:7px 2px;background:#0000002e;line-height:2.3}
-.item .no{display:inline-block;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1.5px solid var(--gold2);font-family:Amiri,serif;font-size:.8em;margin-left:8px}
-.ref{font-size:.7em;opacity:.9;display:block}
-.note{font-size:.7em;text-align:center;line-height:2.2;margin-top:6px}
+.h{text-align:center;font-size:1.25em;font-weight:700;line-height:2.3}
+.bar{height:3px;margin:0 auto 6px;width:70%;background:linear-gradient(90deg,transparent,var(--g2),transparent);flex:none}
+.items{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.item{border:1.6px solid var(--acc);border-radius:10px;padding:6px 12px;background:var(--tint);line-height:2.3;font-weight:700}
+.item .no{display:inline-block;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-family:Amiri,serif;font-size:.75em;margin-left:8px;-webkit-text-fill-color:#fff}
+.ref{font-size:.7em;display:block}
+.note{font-size:.7em;text-align:center;line-height:2.2;font-weight:700}
 </style>
 </head>
 <body>
 <div id="book"><div id="frame"><div id="stack"></div></div></div>
 <script>
 function G(t){return '<span class="gold">'+t+'</span>'}
-var DUROOD=[
- [
-  {t:"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",c:1},
-  "اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ ذَاكِرًا وَحَبِيبًا",
-  "وَمُذَكِّرًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
-  "عَلَى مَنْ سَمَّيْتَهُ أَحْمَدَ أَوْ مُحَمَّدًا وَسَيِّدًا",
-  "مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ",
-  "سَمَّيْتَهُ صَابِرًا وَنَبِيًّا وَرَاقِيًا مُحَمَّدٌ",
-  "رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
-  "غَالِبًا وَرَحِيمًا وَحَلِيمًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
-  "عَلَى مَنْ سَمَّيْتَهُ عَاقِبًا وَكَرِيمًا وَحَكِيمًا مُحَمَّدٌ رَسُولُ",
-  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ عَدْلًا وَ",
-  "جَوَادًا وَمُزَمِّلًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ",
-  "صَلِّ عَلَى مَنْ سَمَّيْتَهُ قَاسِمًا وَمَهْدِيًّا",
-  "وَهَادِيًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
-  "عَلَى مَنْ سَمَّيْتَهُ شَكُورًا وَحَرِيصًا مُحَمَّدٌ"
- ],
- [
-  "رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
-  "قَائِمًا وَحَفِيًّا وَعَبْدَ اللَّهِ مُحَمَّدٌ رَسُولُ",
-  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
-  "شَاهِدًا وَبَصِيرًا وَمَهْدِيًّا مُحَمَّدٌ رَسُولُ",
-  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ بَاهِيًا",
-  "وَنُورًا وَمَكِّيًّا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ",
-  "صَلِّ عَلَى مَنْ سَمَّيْتَهُ شَاكِرًا وَوَلِيًّا وَنَذِيرًا",
-  "مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ",
-  "سَمَّيْتَهُ طَاهِرًا وَصَفِيًّا وَمُخْتَارًا مُحَمَّدٌ",
-  "رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
-  "بُرْهَانًا وَصَحِيحًا وَشَرِيفًا مُحَمَّدٌ رَسُولُ",
-  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
-  "مُسْلِمًا رَءُوفًا رَحِيمًا مُحَمَّدٌ رَسُولُ اللَّهِ",
-  "اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ مُؤْمِنًا وَ"
- ],
- [
-  "حَلِيمًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
-  "عَلَى مَنْ سَمَّيْتَهُ قَيِّمًا وَمَحْمُودًا وَ",
-  "حَامِدًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
-  "عَلَى مَنْ سَمَّيْتَهُ مِصْبَاحًا وَآمِرًا وَنَاهِيًا",
-  "مُحَمَّدٌ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ",
-  "وَعَلَى آلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ",
-  "وَأَهْلِ بَيْتِهِ وَرَضِيَ اللَّهُ عَنْ كُلِّ الصَّحَابَةِ",
-  {t:"أَجْمَعِينَ",c:1},
-  {t:"يَا رَبِّ صَلِّ وَسَلِّمْ دَائِمًا أَبَدًا عَلَى حَبِيبِكَ خَيْرِ الْخَلْقِ كُلِّهِمِ",s:1}
- ]
+var NAMES=[
+"ذَاكِرًا وَحَبِيبًا وَمُذَكِّرًا","أَحْمَدَ أَوْ مُحَمَّدًا وَسَيِّدًا","صَابِرًا وَنَبِيًّا وَرَاقِيًا",
+"غَالِبًا وَرَحِيمًا وَحَلِيمًا","عَاقِبًا وَكَرِيمًا وَحَكِيمًا","عَدْلًا وَجَوَادًا وَمُزَمِّلًا",
+"قَاسِمًا وَمَهْدِيًّا وَهَادِيًا","شَكُورًا وَحَرِيصًا","قَائِمًا وَحَفِيًّا وَعَبْدَ اللَّهِ",
+"شَاهِدًا وَبَصِيرًا وَمَهْدِيًّا","بَاهِيًا وَنُورًا وَمَكِّيًّا","شَاكِرًا وَوَلِيًّا وَنَذِيرًا",
+"طَاهِرًا وَصَفِيًّا وَمُخْتَارًا","بُرْهَانًا وَصَحِيحًا وَشَرِيفًا","مُسْلِمًا رَءُوفًا رَحِيمًا",
+"مُؤْمِنًا وَحَلِيمًا","قَيِّمًا وَمَحْمُودًا وَحَامِدًا","مِصْبَاحًا وَآمِرًا وَنَاهِيًا"
 ];
-function durood(i){
-  var h='<div class="inner">';
-  DUROOD[i].forEach(function(l,k){
-    var o=typeof l==="string"?{t:l}:l;
-    var cls="line"+(o.c?" c":"")+(o.s?" small c":"")+(k===DUROOD[i].length-1?" last":"");
-    h+='<div class="'+cls+'">'+G(o.t)+'</div>';
-  });
-  return h+'</div>';
+function unit(n){return 'اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ '+n+' مُحَمَّدٌ رَسُولُ اللَّهِ'}
+var SEP=' <span class="sep">❖</span> ';
+function duroodPage(from,to,first){
+  var u=[];for(var i=from;i<to;i++)u.push(unit(NAMES[i]));
+  return '<div class="inner"><div class="txt"><div class="ink gold">'
+   +(first?'<span class="bs">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>':'')
+   +u.join(SEP)+'</div></div></div>';
 }
 var LOGO='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'
- +'<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#e9b93c"/><stop offset="1" stop-color="#a8741a"/></linearGradient>'
- +'<radialGradient id="lb" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#00000055"/><stop offset="1" stop-color="#000000aa"/></radialGradient></defs>'
- +'<circle cx="100" cy="100" r="95" fill="url(#lb)" stroke="url(#lg)" stroke-width="4"/>'
- +'<circle cx="100" cy="100" r="88" fill="none" stroke="url(#lg)" stroke-width="1.2"/>'
- +'<g fill="none" stroke="url(#lg)" stroke-width="2"><rect x="38" y="38" width="124" height="124" transform="rotate(0 100 100)"/><rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)"/></g>'
- +'<circle cx="100" cy="100" r="58" fill="#0a0a0acc" stroke="url(#lg)" stroke-width="2.5"/>'
+ +'<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6cf5a"/><stop offset=".5" stop-color="#d9a21b"/><stop offset="1" stop-color="#8c5a00"/></linearGradient></defs>'
+ +'<circle cx="100" cy="100" r="95" style="fill:var(--acc)" stroke="url(#lg)" stroke-width="5"/>'
+ +'<circle cx="100" cy="100" r="88" fill="none" stroke="url(#lg)" stroke-width="1.4"/>'
+ +'<g fill="none" stroke="url(#lg)" stroke-width="2.2"><rect x="38" y="38" width="124" height="124"/><rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)"/></g>'
+ +'<circle cx="100" cy="100" r="58" fill="#fffdf2" stroke="url(#lg)" stroke-width="3"/>'
  +'<g fill="url(#lg)"><circle cx="100" cy="9" r="3.5"/><circle cx="100" cy="191" r="3.5"/><circle cx="9" cy="100" r="3.5"/><circle cx="191" cy="100" r="3.5"/><circle cx="35.5" cy="35.5" r="3"/><circle cx="164.5" cy="35.5" r="3"/><circle cx="35.5" cy="164.5" r="3"/><circle cx="164.5" cy="164.5" r="3"/></g>'
  +'<text x="100" y="92" text-anchor="middle" font-size="30" font-weight="700" fill="url(#lg)" style="font-family:inherit">دُرُود</text>'
  +'<text x="100" y="130" text-anchor="middle" font-size="30" font-weight="700" fill="url(#lg)" style="font-family:inherit">عَارِفِین</text>'
@@ -138,7 +100,7 @@ var LOGO='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'
 var PAGES=[
  {theme:"t-maroon",html:function(){return '<div class="inner cover">'
   +'<div class="orn">'+G('❖ ✦ ❖ ✦ ❖')+'</div>'
-  +'<div class="bsm">'+G('بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ')+'</div>'
+  +'<div class="bs" style="font-size:1.05em">'+G('بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ')+'</div>'
   +'<div class="logo">'+LOGO+'</div>'
   +'<div class="en">'+G('DUROOD E AARIFEEN')+'</div>'
   +'<div class="frame"><span class="ar">'+G('اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ')+'</span></div>'
@@ -146,59 +108,84 @@ var PAGES=[
   +'</div>'}},
  {theme:"t-navy",html:function(){return '<div class="inner">'
   +'<div class="h">'+G('✦ درود شریف کی فضیلت ✦')+'</div><div class="bar"></div>'
-  +'<div class="item"><span class="no gold">۱</span>'+G('اللہ تعالیٰ اور اس کے فرشتے نبی ﷺ پر درود بھیجتے ہیں، اے ایمان والو! تم بھی ان پر درود و سلام بھیجو۔')
+  +'<div class="items">'
+  +'<div class="item"><span class="no">۱</span>'+G('اللہ تعالیٰ اور اس کے فرشتے نبی ﷺ پر درود بھیجتے ہیں، اے ایمان والو! تم بھی ان پر درود و سلام بھیجو۔')
   +'<span class="ar">'+G('إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا')+'</span>'
   +'<span class="ref">'+G('(سورۃ الاحزاب، آیت ۵۶)')+'</span></div>'
-  +'<div class="item"><span class="no gold">۲</span>'+G('رسول اللہ ﷺ نے فرمایا: جو مجھ پر ایک بار درود بھیجتا ہے، اللہ اس پر دس رحمتیں نازل فرماتا ہے۔')
+  +'<div class="item"><span class="no">۲</span>'+G('رسول اللہ ﷺ نے فرمایا: جو مجھ پر ایک بار درود بھیجتا ہے، اللہ اس پر دس رحمتیں نازل فرماتا ہے۔')
   +'<span class="ref">'+G('(صحیح مسلم)')+'</span></div>'
-  +'<div class="item"><span class="no gold">۳</span>'+G('قیامت کے دن مجھ سے سب سے زیادہ قریب وہ ہوگا جو مجھ پر سب سے زیادہ درود بھیجتا ہے۔')
+  +'<div class="item"><span class="no">۳</span>'+G('قیامت کے دن مجھ سے سب سے زیادہ قریب وہ ہوگا جو مجھ پر سب سے زیادہ درود بھیجتا ہے۔')
   +'<span class="ref">'+G('(جامع ترمذی)')+'</span></div>'
-  +'</div>'}},
+  +'</div></div>'}},
  {theme:"t-plum",html:function(){return '<div class="inner">'
   +'<div class="h">'+G('✦ درود شریف کے فائدے ✦')+'</div><div class="bar"></div>'
-  +'<div class="item"><span class="no gold">۴</span>'+G('رسول اللہ ﷺ کی محبت دل میں بیٹھ جاتی ہے۔')+'</div>'
-  +'<div class="item"><span class="no gold">۵</span>'+G('محبت کی وجہ سے اطاعت اور پیروی نصیب ہوتی ہے۔')
+  +'<div class="items">'
+  +'<div class="item"><span class="no">۴</span>'+G('رسول اللہ ﷺ کی محبت دل میں بیٹھ جاتی ہے۔')+'</div>'
+  +'<div class="item"><span class="no">۵</span>'+G('محبت کی وجہ سے اطاعت اور پیروی نصیب ہوتی ہے۔')
   +'<span class="ref">'+G('(سورۃ آل عمران، آیت ۳۱)')+'</span></div>'
-  +'<div class="item"><span class="no gold">۶</span>'+G('آدمی اسی کے ساتھ ہوگا جس سے وہ محبت کرتا ہے۔')
+  +'<div class="item"><span class="no">۶</span>'+G('آدمی اسی کے ساتھ ہوگا جس سے وہ محبت کرتا ہے۔')
   +'<span class="ar">'+G('اَلْمَرْءُ مَعَ مَنْ أَحَبَّ')+'</span>'
   +'<span class="ref">'+G('(صحیح بخاری)')+'</span></div>'
-  +'<div class="item"><span class="no gold">۷</span>'+G('قیامت کے دن انبیاء، صدیقین، شہداء اور صالحین کی رفاقت نصیب ہونے کی امید۔')
+  +'<div class="item"><span class="no">۷</span>'+G('قیامت کے دن انبیاء، صدیقین، شہداء اور صالحین کی رفاقت نصیب ہونے کی امید۔')
   +'<span class="ref">'+G('(سورۃ النساء، آیت ۶۹)')+'</span></div>'
-  +'<div class="note">'+G('نوٹ: اوپر درود شریف کی عمومی فضیلتیں ہیں۔ درود عارفین کے مخصوص فضائل کے لیے کسی مستند عالم یا اصل کتاب سے رجوع کریں۔')+'</div>'
+  +'</div>'
+  +'<div class="note">'+G('نوٹ: یہ درود شریف کی عمومی فضیلتیں ہیں۔ درود عارفین کے مخصوص فضائل کے لیے کسی مستند عالم یا اصل کتاب سے رجوع کریں۔')+'</div>'
   +'</div>'}},
- {theme:"t-emerald",html:function(){return durood(0)}},
- {theme:"t-emerald",html:function(){return durood(1)}},
- {theme:"t-emerald",html:function(){return durood(2)}}
+ {theme:"t-emerald",html:function(){return duroodPage(0,3,true)}},
+ {theme:"t-emerald",html:function(){return duroodPage(3,6)}},
+ {theme:"t-emerald",html:function(){return duroodPage(6,9)}},
+ {theme:"t-emerald",html:function(){return duroodPage(9,12)}},
+ {theme:"t-emerald",html:function(){return duroodPage(12,15)}},
+ {theme:"t-emerald",html:function(){return duroodPage(15,18)}},
+ {theme:"t-maroon",html:function(){return '<div class="inner"><div class="txt"><div class="ink gold">'
+  +'صَلَّى اللَّهُ عَلَيْهِ وَعَلَى آلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ وَأَهْلِ بَيْتِهِ وَرَضِيَ اللَّهُ عَنْ كُلِّ الصَّحَابَةِ أَجْمَعِينَ'
+  +SEP+'يَا رَبِّ صَلِّ وَسَلِّمْ دَائِمًا أَبَدًا عَلَى حَبِيبِكَ خَيْرِ الْخَلْقِ كُلِّهِمِ'
+  +'</div></div></div>'}}
 ];
 
-var N=PAGES.length, KEY="durood_book_v4", cur=0;
+var N=PAGES.length, KEY="durood_book_v5", cur=0;
 try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv&&sv.p>=0&&sv.p<N)cur=sv.p}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({p:cur}))}catch(e){}}
 var frame=document.getElementById("frame"), sheets=[];
 PAGES.forEach(function(p,i){
   var s=document.createElement("div");s.className="sheet";s.style.zIndex=N-i;
-  s.innerHTML='<div class="page '+p.theme+'"><span class="corner c1 gold">❖</span><span class="corner c2 gold">❖</span><span class="corner c3 gold">❖</span><span class="corner c4 gold">❖</span>'+p.html()+'</div>';
+  s.innerHTML='<div class="page '+p.theme+'"><span class="corner c1">❖</span><span class="corner c2">❖</span><span class="corner c3">❖</span><span class="corner c4">❖</span>'+p.html()+'</div>';
   frame.appendChild(s);sheets.push(s);
 });
-/* auto-fit text so every page fits any screen, no buttons needed */
-function fit(){
-  sheets.forEach(function(s){
-    var pg=s.firstChild,inn=pg.querySelector(".inner"),size=5.2;
-    pg.style.fontSize=size+"vw";
-    var cap=pg.clientHeight-8;
-    while(size>2.6&&inn.scrollHeight>cap){size-=.2;pg.style.fontSize=size+"vw"}
-  });
+/* biggest possible letters; ruled lines are filled edge-to-edge with text */
+var LHF=2.5;
+function fits(inn){return inn.scrollHeight<=inn.clientHeight+1}
+function fitPage(pg){
+  var inn=pg.querySelector(".inner"),txt=pg.querySelector(".txt");
+  var lo=11,hi=pg.querySelector(".cover")?23:(pg.querySelector(".items")?26:70),best=lo;
+  if(txt){txt.style.height=""}
+  for(var k=0;k<13;k++){
+    var mid=(lo+hi)/2;pg.style.fontSize=mid+"px";
+    if(txt){txt.style.flex="none";txt.style.setProperty("--lh",(mid*LHF)+"px")}
+    if(fits(inn)&&(!txt||true)){best=mid;lo=mid}else hi=mid;
+  }
+  pg.style.fontSize=best+"px";
+  if(txt){
+    var lh=best*LHF;txt.style.setProperty("--lh",lh+"px");txt.style.flex="none";
+    var lines=Math.max(1,Math.round(txt.scrollHeight/lh));
+    var avail=inn.clientHeight;
+    var nlh=Math.min(avail/lines,lh*1.35);
+    txt.style.setProperty("--lh",nlh+"px");
+    txt.style.height=(nlh*lines)+"px";
+    inn.style.justifyContent="center";
+  }
 }
+function fit(){sheets.forEach(function(s){s.classList.remove("gone");fitPage(s.firstChild)});layout()}
 function setA(i,deg){
   var s=sheets[i];
   s.style.transform="rotateY("+deg+"deg)";
   s.style.setProperty("--a",Math.min(1,deg/90));
   s.classList.toggle("gone",deg>=89.5);
 }
-function layout(){sheets.forEach(function(s,i){s.style.transition="none";setA(i,i<cur?90:0)})}
+function layout(){sheets.forEach(function(s,i){setA(i,i<cur?90:0)})}
 var anim=false;
 function animate(i,from,to,done){
-  anim=true;var s=sheets[i],t0=null,dur=380;
+  anim=true;var t0=null,dur=380;
   function step(t){
     if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
     setA(i,from+(to-from)*e);
@@ -208,7 +195,6 @@ function animate(i,from,to,done){
 }
 function next(){if(anim||cur>=N-1)return;var i=cur;animate(i,0,90,function(){cur=i+1;save()})}
 function prev(){if(anim||cur<=0)return;var i=cur-1;animate(i,90,0,function(){cur=i;save()})}
-/* drag like a real paper leaf */
 var sx=null,sy=null,mode=null,idx=0,deg=0,W=1;
 document.addEventListener("touchstart",function(e){
   if(anim)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;mode=null;W=frame.clientWidth;
@@ -220,27 +206,23 @@ document.addEventListener("touchmove",function(e){
     if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
     if(dx>0&&cur<N-1){mode="f";idx=cur}else if(dx<0&&cur>0){mode="b";idx=cur-1}else{sx=null;return}
   }
-  if(mode==="f"){deg=Math.max(0,Math.min(90,dx/W*130))}
-  else{deg=Math.max(0,Math.min(90,90+dx/W*130))}
+  deg=mode==="f"?Math.max(0,Math.min(90,dx/W*130)):Math.max(0,Math.min(90,90+dx/W*130));
   setA(idx,deg);
 },{passive:true});
 document.addEventListener("touchend",function(e){
-  if(sx===null){return}
+  if(sx===null)return;
   var moved=mode!==null,dx=e.changedTouches[0].clientX-sx;sx=null;
-  if(!moved){ /* tap on left third = next, right third = previous (right-to-left book) */
+  if(!moved){
     if(Math.abs(dx)<10){var x=e.changedTouches[0].clientX/innerWidth;if(x<.33)next();else if(x>.67)prev()}
     return;
   }
-  if(mode==="f"){
-    if(deg>30)animate(idx,deg,90,function(){cur=idx+1;save()});else animate(idx,deg,0);
-  }else{
-    if(deg<60)animate(idx,deg,0,function(){cur=idx;save()});else animate(idx,deg,90);
-  }
+  if(mode==="f"){if(deg>30)animate(idx,deg,90,function(){cur=idx+1;save()});else animate(idx,deg,0)}
+  else{if(deg<60)animate(idx,deg,0,function(){cur=idx;save()});else animate(idx,deg,90)}
   mode=null;
 });
 document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")next();if(e.key==="ArrowRight")prev()});
-addEventListener("resize",function(){fit()});
-fit();layout();
+addEventListener("resize",fit);
+fit();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 </script>
 </body>
