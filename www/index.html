@@ -153,12 +153,12 @@ PAGES.forEach(function(p,i){
   frame.appendChild(s);sheets.push(s);
 });
 /* biggest possible letters; ruled lines are filled edge-to-edge with text */
-var LHF=2.5;
+var LHF=2.3;
 function fits(inn){return inn.scrollHeight<=inn.clientHeight+1}
 function fitPage(pg){
   var inn=pg.querySelector(".inner"),txt=pg.querySelector(".txt");
-  var lo=11,hi=pg.querySelector(".cover")?23:(pg.querySelector(".items")?26:70),best=lo;
-  if(txt){txt.style.height=""}
+  var lo=11,hi=pg.querySelector(".cover")?23:(pg.querySelector(".items")?24:Math.min(70,innerWidth*0.068)),best=lo;
+  if(txt){txt.style.height="";if(txt.textContent.length<200)hi=Math.min(70,innerWidth*0.09)}
   for(var k=0;k<13;k++){
     var mid=(lo+hi)/2;pg.style.fontSize=mid+"px";
     if(txt){txt.style.flex="none";txt.style.setProperty("--lh",(mid*LHF)+"px")}
@@ -167,7 +167,7 @@ function fitPage(pg){
   pg.style.fontSize=best+"px";
   if(txt){
     var lh=best*LHF;txt.style.setProperty("--lh",lh+"px");txt.style.flex="none";
-    var lines=Math.max(1,Math.round(txt.scrollHeight/lh));
+    var lines=Math.max(1,Math.ceil(txt.scrollHeight/lh-0.15));
     var avail=inn.clientHeight;
     var nlh=Math.min(avail/lines,lh*1.35);
     txt.style.setProperty("--lh",nlh+"px");
@@ -223,7 +223,13 @@ document.addEventListener("touchend",function(e){
 document.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")next();if(e.key==="ArrowRight")prev()});
 addEventListener("resize",fit);
 fit();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+/* font must be loaded BEFORE measuring, otherwise last lines get cut */
+if(document.fonts){
+  try{document.fonts.load('700 24px NastaliqLocal','دُرُود').then(fit,fit)}catch(e){}
+  try{document.fonts.load('700 24px "Noto Nastaliq Urdu"','دُرُود').then(fit,fit)}catch(e){}
+  document.fonts.ready.then(fit);
+}
+addEventListener("load",function(){fit();setTimeout(fit,400);setTimeout(fit,1500)});
 </script>
 </body>
 </html>
