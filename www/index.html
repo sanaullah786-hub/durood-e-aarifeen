@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#06281c">
+<title>درود عارفین</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"NastaliqLocal";font-weight:400;src:url("fonts/nastaliq-400.woff2") format("woff2")}
+@font-face{font-family:"NastaliqLocal";font-weight:700;src:url("fonts/nastaliq-700.woff2") format("woff2")}
+:root{
+  --gold1:#fff0a8;--gold2:#e9b93c;--gold3:#a8741a;
+  --p1:#0b4a34;--p2:#06281c;--edge:#031a12;      /* emerald */
+}
+body.t-emerald{--p1:#0b4a34;--p2:#06281c;--edge:#031a12}
+body.t-maroon{--p1:#7a1630;--p2:#3d0a18;--edge:#240510}
+body.t-navy{--p1:#173a73;--p2:#0a1c3d;--edge:#050f24}
+body.t-plum{--p1:#4d2a74;--p2:#24113d;--edge:#150826}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--edge);color:var(--gold2);font-family:"NastaliqLocal","Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;display:flex;flex-direction:column;overflow:hidden;transition:background .3s}
+.gold{background:linear-gradient(180deg,var(--gold1) 0%,var(--gold2) 45%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #0006)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px;font-family:Amiri,serif;font-size:14px;color:var(--gold2)}
+.stage{flex:1;overflow-y:auto;padding:6px 12px 12px;-webkit-overflow-scrolling:touch}
+/* ---- paper page ---- */
+.page{position:relative;min-height:100%;padding:20px 12px 18px;border-radius:6px;
+  background:
+   radial-gradient(ellipse at 20% 10%,#ffffff1a,transparent 55%),
+   radial-gradient(ellipse at 85% 95%,#00000066,transparent 60%),
+   repeating-linear-gradient(0deg,#ffffff06 0 2px,#00000008 2px 4px),
+   radial-gradient(circle at 50% 40%,var(--p1),var(--p2) 85%);
+  box-shadow:0 6px 22px #000a, inset 0 0 40px #000a;animation:fade .3s}
+.page::before{content:"";position:absolute;inset:7px;border:2.5px solid var(--gold2);border-radius:4px;pointer-events:none;box-shadow:0 0 6px #e9b93c66}
+.page::after{content:"";position:absolute;inset:14px;border:1px solid var(--gold3);border-radius:2px;pointer-events:none}
+.corner{position:absolute;font-size:20px;color:var(--gold2);line-height:1;font-family:sans-serif;z-index:2}
+.c1{top:2px;right:3px}.c2{top:2px;left:3px}.c3{bottom:2px;right:3px}.c4{bottom:2px;left:3px}
+@keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.inner{position:relative;z-index:1;padding:12px 6px}
+/* durood lines */
+.line{border-bottom:1.3px solid #e9b93c88;padding:6px 4px 0;line-height:2.35;text-align:justify;text-align-last:justify;font-weight:700;min-height:2.3em}
+.line.c{text-align:center;text-align-last:center}
+.line.last{border-bottom:0}
+.line.small{font-size:.66em}
+/* cover */
+.cover{text-align:center;padding-top:6px}
+.orn{font-family:sans-serif;letter-spacing:8px;font-size:18px;margin:6px 0}
+.title{font-size:2.5em;line-height:2;margin:4px 0;font-weight:700}
+.en{font-family:Amiri,serif;font-size:1.25em;letter-spacing:3px;margin:2px 0 14px;direction:ltr}
+.bsm{font-size:1.15em;line-height:2.2;margin:10px 0}
+.frame{border:1.5px solid var(--gold2);border-radius:10px;padding:12px 10px;margin:14px 6px;background:#0000002e}
+.sm{font-size:.82em;line-height:2.2}
+/* fazail */
+.h{text-align:center;font-size:1.35em;font-weight:700;margin:2px 0 8px;line-height:2.2}
+.bar{height:3px;margin:4px auto 12px;width:70%;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.item{border:1.3px solid #e9b93c99;border-radius:10px;padding:10px 12px;margin:10px 2px;background:#0000002e;line-height:2.4}
+.item .no{display:inline-block;width:1.9em;height:1.9em;line-height:1.9em;text-align:center;border-radius:50%;border:1.5px solid var(--gold2);font-family:Amiri,serif;font-size:.8em;margin-left:8px}
+.ar{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.15em;display:block;text-align:center;line-height:2.1;margin:2px 0}
+.ref{font-size:.7em;opacity:.85;display:block;margin-top:2px}
+.note{font-size:.72em;text-align:center;line-height:2.2;opacity:.9;margin-top:10px}
+.foot{text-align:center;font-family:Amiri,serif;font-size:13px;color:var(--gold2);padding:6px 0 2px}
+/* bottom bar */
+.nav{display:flex;gap:6px;align-items:center;background:#000;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #000a;border-top:1px solid var(--gold3);font-family:sans-serif}
+.nav button{background:linear-gradient(180deg,#f3cc5a,#b8821f);color:#2a1a00;font-weight:700;border:0;border-radius:10px;padding:10px 0;font-size:15px;flex:1;min-width:0;font-family:inherit}
+.nav button.sm2{flex:.7}
+#cnt{flex:1.6}
+</style>
+</head>
+<body class="t-emerald">
+<div class="top"><span>Durood e Aarifeen</span><span id="pg"></span></div>
+<div class="stage" id="stage"><div class="page" id="page"></div><div class="foot" id="foot"></div></div>
+<div class="nav">
+  <button id="prev">‹ پچھلا</button>
+  <button id="next">اگلا ›</button>
+  <button id="cnt">گنتی: 0</button>
+  <button class="sm2" id="minus">A−</button>
+  <button class="sm2" id="plus">A+</button>
+  <button class="sm2" id="theme">🎨</button>
+</div>
+<script>
+function G(t){return '<span class="gold">'+t+'</span>'}
+var DUROOD=[
+ [
+  {t:"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",c:1},
+  "اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ ذَاكِرًا وَحَبِيبًا",
+  "وَمُذَكِّرًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
+  "عَلَى مَنْ سَمَّيْتَهُ أَحْمَدَ أَوْ مُحَمَّدًا وَسَيِّدًا",
+  "مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ",
+  "سَمَّيْتَهُ صَابِرًا وَنَبِيًّا وَرَاقِيًا مُحَمَّدٌ",
+  "رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
+  "غَالِبًا وَرَحِيمًا وَحَلِيمًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
+  "عَلَى مَنْ سَمَّيْتَهُ عَاقِبًا وَكَرِيمًا وَحَكِيمًا مُحَمَّدٌ رَسُولُ",
+  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ عَدْلًا وَ",
+  "جَوَادًا وَمُزَمِّلًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ",
+  "صَلِّ عَلَى مَنْ سَمَّيْتَهُ قَاسِمًا وَمَهْدِيًّا",
+  "وَهَادِيًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
+  "عَلَى مَنْ سَمَّيْتَهُ شَكُورًا وَحَرِيصًا مُحَمَّدٌ"
+ ],
+ [
+  "رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
+  "قَائِمًا وَحَفِيًّا وَعَبْدَ اللَّهِ مُحَمَّدٌ رَسُولُ",
+  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
+  "شَاهِدًا وَبَصِيرًا وَمَهْدِيًّا مُحَمَّدٌ رَسُولُ",
+  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ بَاهِيًا",
+  "وَنُورًا وَمَكِّيًّا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ",
+  "صَلِّ عَلَى مَنْ سَمَّيْتَهُ شَاكِرًا وَوَلِيًّا وَنَذِيرًا",
+  "مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ",
+  "سَمَّيْتَهُ طَاهِرًا وَصَفِيًّا وَمُخْتَارًا مُحَمَّدٌ",
+  "رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
+  "بُرْهَانًا وَصَحِيحًا وَشَرِيفًا مُحَمَّدٌ رَسُولُ",
+  "اللَّهِ اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ",
+  "مُسْلِمًا رَءُوفًا رَحِيمًا مُحَمَّدٌ رَسُولُ اللَّهِ",
+  "اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ مُؤْمِنًا وَ"
+ ],
+ [
+  "حَلِيمًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
+  "عَلَى مَنْ سَمَّيْتَهُ قَيِّمًا وَمَحْمُودًا وَ",
+  "حَامِدًا مُحَمَّدٌ رَسُولُ اللَّهِ اللَّهُمَّ صَلِّ",
+  "عَلَى مَنْ سَمَّيْتَهُ مِصْبَاحًا وَآمِرًا وَنَاهِيًا",
+  "مُحَمَّدٌ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ",
+  "وَعَلَى آلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ",
+  "وَأَهْلِ بَيْتِهِ وَرَضِيَ اللَّهُ عَنْ كُلِّ الصَّحَابَةِ",
+  {t:"أَجْمَعِينَ",c:1},
+  {t:"يَا رَبِّ صَلِّ وَسَلِّمْ دَائِمًا أَبَدًا عَلَى حَبِيبِكَ خَيْرِ الْخَلْقِ كُلِّهِمِ",s:1}
+ ]
+];
+function durood(i){
+  var h='<div class="inner">';
+  DUROOD[i].forEach(function(l,k){
+    var o=typeof l==="string"?{t:l}:l;
+    var cls="line"+(o.c?" c":"")+(o.s?" small c":"")+(k===DUROOD[i].length-1?" last":"");
+    h+='<div class="'+cls+'">'+G(o.t)+'</div>';
+  });
+  return h+'</div>';
+}
+var PAGES=[
+ {theme:"t-maroon",html:function(){return '<div class="inner cover">'
+  +'<div class="orn">'+G('❖ ✦ ❖ ✦ ❖')+'</div>'
+  +'<div class="bsm">'+G('بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ')+'</div>'
+  +'<div class="title">'+G('دُرُودِ عَارِفِین')+'</div>'
+  +'<div class="en">'+G('DUROOD E AARIFEEN')+'</div>'
+  +'<div class="bar"></div>'
+  +'<div class="frame"><div class="ar">'+G('اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ')+'</div><div class="sm">'+G('اے اللہ! ہمارے آقا محمد ﷺ اور ان کی آل پر درود نازل فرما')+'</div></div>'
+  +'<div class="sm">'+G('اس درود میں نبی کریم ﷺ کے مبارک ناموں اور صفاتی ناموں کے وسیلے سے درود بھیجا جاتا ہے')+'</div>'
+  +'<div class="orn">'+G('❖ ✦ ❖ ✦ ❖')+'</div>'
+  +'<div class="note">'+G('آگے صفحے پلٹیں ‹ فضیلت اور درود شریف')+'</div>'
+  +'</div>'}},
+ {theme:"t-navy",html:function(){return '<div class="inner">'
+  +'<div class="h">'+G('✦ درود شریف کی فضیلت ✦')+'</div><div class="bar"></div>'
+  +'<div class="item"><span class="no gold">۱</span>'+G('اللہ تعالیٰ اور اس کے فرشتے نبی ﷺ پر درود بھیجتے ہیں، اے ایمان والو! تم بھی ان پر درود و سلام بھیجو۔')
+  +'<span class="ar">'+G('إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا')+'</span>'
+  +'<span class="ref">'+G('(سورۃ الاحزاب، آیت ۵۶)')+'</span></div>'
+  +'<div class="item"><span class="no gold">۲</span>'+G('رسول اللہ ﷺ نے فرمایا: جو مجھ پر ایک بار درود بھیجتا ہے، اللہ اس پر دس رحمتیں نازل فرماتا ہے۔')
+  +'<span class="ref">'+G('(صحیح مسلم)')+'</span></div>'
+  +'<div class="item"><span class="no gold">۳</span>'+G('قیامت کے دن مجھ سے سب سے زیادہ قریب وہ ہوگا جو مجھ پر سب سے زیادہ درود بھیجتا ہے۔')
+  +'<span class="ref">'+G('(جامع ترمذی)')+'</span></div>'
+  +'</div>'}},
+ {theme:"t-plum",html:function(){return '<div class="inner">'
+  +'<div class="h">'+G('✦ درود شریف کے فائدے ✦')+'</div><div class="bar"></div>'
+  +'<div class="item"><span class="no gold">۴</span>'+G('رسول اللہ ﷺ کی محبت دل میں بیٹھ جاتی ہے۔')+'</div>'
+  +'<div class="item"><span class="no gold">۵</span>'+G('محبت کی وجہ سے اطاعت اور پیروی نصیب ہوتی ہے۔')
+  +'<span class="ref">'+G('(سورۃ آل عمران، آیت ۳۱)')+'</span></div>'
+  +'<div class="item"><span class="no gold">۶</span>'+G('آدمی اسی کے ساتھ ہوگا جس سے وہ محبت کرتا ہے۔')
+  +'<span class="ar">'+G('اَلْمَرْءُ مَعَ مَنْ أَحَبَّ')+'</span>'
+  +'<span class="ref">'+G('(صحیح بخاری)')+'</span></div>'
+  +'<div class="item"><span class="no gold">۷</span>'+G('قیامت کے دن انبیاء، صدیقین، شہداء اور صالحین کی رفاقت نصیب ہونے کی امید۔')
+  +'<span class="ref">'+G('(سورۃ النساء، آیت ۶۹)')+'</span></div>'
+  +'<div class="note">'+G('نوٹ: اوپر درود شریف کی عمومی فضیلتیں ہیں۔ درود عارفین کے مخصوص فضائل اور عمل کی تعداد کے لیے کسی مستند عالم یا اصل کتاب سے رجوع کریں۔')+'</div>'
+  +'</div>'}},
+ {theme:"t-emerald",html:function(){return durood(0)}},
+ {theme:"t-emerald",html:function(){return durood(1)}},
+ {theme:"t-emerald",html:function(){return durood(2)}}
+];
+var THEMES=["auto","t-emerald","t-maroon","t-navy","t-plum"];
+var KEY="durood_page_v3";
+var S={p:0,size:4.6,theme:0,cnt:0};
+try{var x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}
+if(S.p>=PAGES.length)S.p=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function render(){
+  var pg=$("page");
+  pg.innerHTML='<span class="corner c1 gold">❖</span><span class="corner c2 gold">❖</span><span class="corner c3 gold">❖</span><span class="corner c4 gold">❖</span>'+PAGES[S.p].html();
+  pg.style.animation="none";void pg.offsetWidth;pg.style.animation="";
+  pg.style.fontSize=S.size+"vw";
+  var th=THEMES[S.theme];
+  document.body.className=th==="auto"?PAGES[S.p].theme:th;
+  $("pg").textContent="صفحہ "+(S.p+1)+" / "+PAGES.length;
+  $("foot").textContent="Durood e Aarifeen — "+(S.p+1);
+  $("cnt").textContent="گنتی: "+S.cnt;
+  $("stage").scrollTop=0;
+  $("prev").style.opacity=S.p===0?.45:1;
+  $("next").style.opacity=S.p===PAGES.length-1?.45:1;
+}
+function go(n){if(n<0||n>=PAGES.length)return;S.p=n;save();render()}
+$("next").onclick=function(){go(S.p+1)};
+$("prev").onclick=function(){go(S.p-1)};
+$("plus").onclick=function(){S.size=Math.min(8,S.size+.4);save();render()};
+$("minus").onclick=function(){S.size=Math.max(3.4,S.size-.4);save();render()};
+$("theme").onclick=function(){S.theme=(S.theme+1)%THEMES.length;save();render()};
+var pt;
+$("cnt").onclick=function(){S.cnt++;try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}save();render()};
+$("cnt").addEventListener("touchstart",function(){pt=setTimeout(function(){if(confirm("گنتی ری سیٹ کریں؟")){S.cnt=0;save();render()}},900)});
+$("cnt").addEventListener("touchend",function(){clearTimeout(pt)});
+var sx=null,sy=null;
+$("stage").addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$("stage").addEventListener("touchend",function(e){
+  if(sx===null)return;
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?go(S.p+1):go(S.p-1)}
+  sx=null;
+},{passive:true});
+render();
+</script>
+</body>
+</html>
