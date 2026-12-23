@@ -2,7 +2,7 @@ name: Build Debug APK
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, manuscript-verification]
   workflow_dispatch:
 
 jobs:
@@ -23,11 +23,19 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Bundle Nastaliq font (offline)
+      - name: Bundle fonts for offline use
         run: |
           mkdir -p www/fonts
-          cp node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-400-normal.woff2 www/fonts/nastaliq-400.woff2
-          cp node_modules/@fontsource/noto-nastaliq-urdu/files/noto-nastaliq-urdu-arabic-700-normal.woff2 www/fonts/nastaliq-700.woff2
+          pick() { find "$1" -name "$2" | head -1; }
+          N400=$(pick node_modules/@fontsource/noto-nastaliq-urdu/files 'noto-nastaliq-urdu-arabic-400-normal.woff2')
+          N700=$(pick node_modules/@fontsource/noto-nastaliq-urdu/files 'noto-nastaliq-urdu-arabic-700-normal.woff2')
+          A400=$(pick node_modules/@fontsource/amiri/files 'amiri-arabic-400-normal.woff2')
+          A700=$(pick node_modules/@fontsource/amiri/files 'amiri-arabic-700-normal.woff2')
+          echo "fonts: $N400 $N700 $A400 $A700"
+          cp "$N400" www/fonts/nastaliq-400.woff2
+          cp "$N700" www/fonts/nastaliq-700.woff2
+          cp "$A400" www/fonts/amiri-400.woff2
+          cp "$A700" www/fonts/amiri-700.woff2
 
       - name: Add Android platform
         run: npx cap add android

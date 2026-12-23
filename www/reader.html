@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="sd" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#cfe9b6">
+<title>درود عارفين — پڙهڻ</title>
+<style>
+/* fully offline: fonts are bundled by the build (see .github/workflows/build.yml) */
+@font-face{font-family:"AmiriLocal";font-weight:400;src:url("fonts/amiri-400.woff2") format("woff2")}
+@font-face{font-family:"AmiriLocal";font-weight:700;src:url("fonts/amiri-700.woff2") format("woff2")}
+@font-face{font-family:"NastaliqLocal";font-weight:400;src:url("fonts/nastaliq-400.woff2") format("woff2")}
+@font-face{font-family:"NastaliqLocal";font-weight:700;src:url("fonts/nastaliq-700.woff2") format("woff2")}
+:root{
+  --bg:#dcf1c6;--bg2:#cfe9b6;--paper:#e6f6d3;--ink:#2a4420;--line:#3b5a2c;--soft:#5d7a4a;--accent:#2f6b2a;--warn:#9a5b00;--card:#e9f7d8;
+  --fs:26px;
+}
+body.night{--bg:#0e1a10;--bg2:#13231a;--paper:#16271a;--ink:#cfe8b8;--line:#6f9a58;--soft:#93b27e;--accent:#8fd07f;--warn:#e0b04a;--card:#182a1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"AmiriLocal","Amiri","Noto Naskh Arabic","Scheherazade New",serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:10;background:var(--bg2);border-bottom:2px solid var(--line);padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:19px;font-weight:700;font-family:"NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:1.9}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 11px;font:700 15px "NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:1.8}
+.seg button.on{background:var(--line);color:var(--bg)}
+.tools button,.go{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 10px;font:700 15px sans-serif;min-width:38px}
+.tools button.on{background:var(--line);color:var(--bg)}
+.go{font-family:"NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:1.8}
+.banner{margin:8px 8px 0;border:1.5px dashed var(--warn);color:var(--warn);border-radius:10px;padding:6px 10px;font:700 14px "NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}
+main{max-width:820px;margin:0 auto;padding:12px 10px calc(30px + env(safe-area-inset-bottom))}
+/* traditional double-line manuscript frame */
+.frame{border:7px double var(--line);background:var(--paper);padding:6px 4px;border-radius:2px;box-shadow:0 2px 10px #0003}
+.p{position:relative;padding:14px 10px 12px;border-bottom:1.5px solid var(--line)}
+.p:last-child{border-bottom:0}
+.no{position:absolute;top:6px;right:6px;font:700 12px sans-serif;color:var(--soft);border:1.2px solid var(--soft);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.star{position:absolute;top:4px;left:4px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--soft);padding:4px}
+.star.on{color:#d4a017}
+.ar{font-size:var(--fs);line-height:2.05;text-align:center;font-weight:700;margin:14px 0 4px}
+.ar.big{font-size:calc(var(--fs)*1.1)}
+.sd{font-family:"NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:calc(var(--fs)*.62);line-height:2.5;text-align:center;color:var(--ink);margin:2px 6px 4px;border-top:1px dotted var(--soft);padding-top:6px}
+body.m-ar .sd{display:none}
+body.m-sd .ar{display:none}
+body.m-sd .sd{border-top:0;font-size:calc(var(--fs)*.7);margin-top:12px}
+.q{border-bottom:2px dotted var(--warn);cursor:pointer}
+.note-btn{display:inline-block;margin:2px auto 0;border:1px solid var(--warn);color:var(--warn);background:transparent;border-radius:8px;font:700 12px sans-serif;padding:3px 8px}
+.notes{display:none;margin:6px 4px 0;border:1px solid var(--warn);border-radius:8px;padding:6px 10px;font:13px/1.7 sans-serif;color:var(--warn);text-align:left;direction:ltr}
+.notes.open{display:block}
+.notes li{margin:3px 0}
+.empty{text-align:center;padding:30px 10px;font:700 17px "NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2.2;color:var(--soft)}
+.center{text-align:center}
+</style>
+</head>
+<body class="m-both">
+<header>
+  <div class="row">
+    <h1>درود عارفين</h1>
+    <button class="go" id="resume">▶ جاري رکو</button>
+    <a href="index.html" class="go" style="text-decoration:none;color:inherit">📖 ڪتاب</a>
+  </div>
+  <div class="row" style="margin-top:4px">
+    <div class="seg" id="modes">
+      <button data-m="ar">عربي</button><button data-m="sd">سنڌي</button><button data-m="both" class="on">ٻئي</button>
+    </div>
+    <div class="tools">
+      <button id="minus">A−</button><button id="plus">A+</button>
+      <button id="night" title="Day / Night">🌙</button>
+      <button id="bmView" title="Bookmarks">★</button>
+    </div>
+  </div>
+</header>
+<div class="banner" id="banner" hidden>مسودو: عربي متن جي تصديق اڃا مڪمل نه ٿي آهي. ⚠ سان نشان ٿيل لفظن کي اصل ڪتاب سان ڏسو.</div>
+<main><div class="frame" id="list"></div></main>
+<script src="content.js"></script>
+<script>
+var C=window.CONTENT, KEY="durood_reader_v1";
+var S={mode:"both",fs:26,night:false,bm:[],pos:0,onlyBm:false};
+try{var x=JSON.parse(localStorage.getItem(KEY));if(x)for(var k in x)S[k]=x[k]}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var KINDSD={bismillah:"بسم الله",durood:"درود",closing:"دعا",dua:"دعا"};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function arHTML(p){
+  return p.words.map(function(w){
+    var spec=(w.f||[]).filter(function(c){return c.charAt(0)==="F"});
+    var t=esc(w.t);
+    return spec.length?'<span class="q" data-f="'+spec.join(",")+'">'+t+'</span>':t;
+  }).join(" ");
+}
+function notesHTML(p){
+  var items=[];p.flags.forEach(function(c){items.push("<li><b>"+c+"</b> — "+esc(C.flags[c]||"")+"</li>")});
+  return "<ul style='margin:0;padding-left:16px'>"+items.join("")+"</ul>";
+}
+function render(){
+  var L=$("list"),h="",shown=0;
+  C.passages.forEach(function(p){
+    var isBm=S.bm.indexOf(p.id)>=0;
+    if(S.onlyBm&&!isBm)return;shown++;
+    var specific=p.flags.filter(function(c){return c.charAt(0)==="F"}).length;
+    h+='<section class="p" data-id="'+p.id+'">'
+      +'<span class="no">'+(p.id+1)+'</span>'
+      +'<button class="star'+(isBm?' on':'')+'" data-bm="'+p.id+'" aria-label="bookmark">'+(isBm?'★':'☆')+'</button>'
+      +'<div class="ar'+(p.kind==="bismillah"?' big':'')+'" lang="ar">'+arHTML(p)+'</div>'
+      +'<div class="sd" lang="sd">'+esc(p.sd)+'</div>'
+      +(p.flags.length?'<div class="center"><button class="note-btn" data-n="'+p.id+'">⚠ verify ('+p.flags.length+')</button></div><div class="notes" id="n'+p.id+'">'+notesHTML(p)+'</div>':'')
+      +'</section>';
+  });
+  if(!shown)h='<div class="empty">ڪو بُڪ مارڪ ناهي.<br>ڪنهن به فقري جي ڪنڊ تي ☆ دٻايو.</div>';
+  L.innerHTML=h;
+  document.body.className=(S.night?"night ":"")+"m-"+S.mode;
+  document.documentElement.style.setProperty("--fs",S.fs+"px");
+  [].forEach.call($("modes").children,function(b){b.classList.toggle("on",b.dataset.m===S.mode)});
+  $("night").textContent=S.night?"☀":"🌙";
+  $("bmView").classList.toggle("on",S.onlyBm);
+  $("banner").hidden=C.status.arabic==="VERIFIED";
+}
+$("modes").onclick=function(e){var m=e.target.dataset&&e.target.dataset.m;if(m){S.mode=m;save();render()}};
+$("plus").onclick=function(){S.fs=Math.min(60,S.fs+2);save();render()};
+$("minus").onclick=function(){S.fs=Math.max(18,S.fs-2);save();render()};
+$("night").onclick=function(){S.night=!S.night;save();render()};
+$("bmView").onclick=function(){S.onlyBm=!S.onlyBm;save();render();window.scrollTo(0,0)};
+$("list").onclick=function(e){
+  var t=e.target;
+  if(t.dataset.bm!==undefined){var id=+t.dataset.bm,k=S.bm.indexOf(id);if(k>=0)S.bm.splice(k,1);else S.bm.push(id);save();
+    if(S.onlyBm)render();else{t.classList.toggle("on",k<0);t.textContent=k<0?"★":"☆"}}
+  else if(t.dataset.n!==undefined){$("n"+t.dataset.n).classList.toggle("open")}
+};
+/* continue reading */
+function goTo(id){var el=document.querySelector('.p[data-id="'+id+'"]');if(el){var y=el.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-6;window.scrollTo({top:y,behavior:"smooth"})}}
+$("resume").onclick=function(){if(S.onlyBm){S.onlyBm=false;render()}goTo(S.pos)};
+var tick=false;
+addEventListener("scroll",function(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){
+    tick=false;var hh=document.querySelector("header").offsetHeight,ps=document.querySelectorAll(".p");
+    for(var i=0;i<ps.length;i++){if(ps[i].getBoundingClientRect().bottom>hh+20){S.pos=+ps[i].dataset.id;break}}
+    save();
+  });
+},{passive:true});
+render();
+if(S.pos>0&&!S.onlyBm)setTimeout(function(){var el=document.querySelector('.p[data-id="'+S.pos+'"]');if(el){var y=el.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-6;window.scrollTo({top:y,behavior:"auto"})}},60);
+</script>
+</body>
+</html>

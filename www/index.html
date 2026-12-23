@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1a120a">
 <title>درود عارفین</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"NastaliqLocal";font-weight:400;src:url("fonts/nastaliq-400.woff2") format("woff2")}
 @font-face{font-family:"NastaliqLocal";font-weight:700;src:url("fonts/nastaliq-700.woff2") format("woff2")}
@@ -69,22 +67,16 @@ body{background:radial-gradient(ellipse at 50% 30%,#3a2814,#120c06 80%);font-fam
 </head>
 <body>
 <div id="book"><div id="frame"><div id="stack"></div></div></div>
+<script src="content.js"></script>
 <script>
 function G(t){return '<span class="gold">'+t+'</span>'}
-var NAMES=[
-"ذَاكِرًا وَحَبِيبًا وَمُذَكِّرًا","أَحْمَدَ أَوْ مُحَمَّدًا وَسَيِّدًا","صَابِرًا وَنَبِيًّا وَرَاقِيًا",
-"غَالِبًا وَرَحِيمًا وَحَلِيمًا","عَاقِبًا وَكَرِيمًا وَحَكِيمًا","عَدْلًا وَجَوَادًا وَمُزَمِّلًا",
-"قَاسِمًا وَمَهْدِيًّا وَهَادِيًا","شَكُورًا وَحَرِيصًا","قَائِمًا وَحَفِيًّا وَعَبْدَ اللَّهِ",
-"شَاهِدًا وَبَصِيرًا وَمَهْدِيًّا","بَاهِيًا وَنُورًا وَمَكِّيًّا","شَاكِرًا وَوَلِيًّا وَنَذِيرًا",
-"طَاهِرًا وَصَفِيًّا وَمُخْتَارًا","بُرْهَانًا وَصَحِيحًا وَشَرِيفًا","مُسْلِمًا رَءُوفًا رَحِيمًا",
-"مُؤْمِنًا وَحَلِيمًا","قَيِّمًا وَمَحْمُودًا وَحَامِدًا","مِصْبَاحًا وَآمِرًا وَنَاهِيًا"
-];
-function unit(n){return 'اللَّهُمَّ صَلِّ عَلَى مَنْ سَمَّيْتَهُ '+n+' مُحَمَّدٌ رَسُولُ اللَّهِ'}
+var CP=window.CONTENT.passages;
+var DP=CP.filter(function(p){return p.kind==="durood"});
 var SEP=' <span class="sep">❖</span> ';
 function duroodPage(from,to,first){
-  var u=[];for(var i=from;i<to;i++)u.push(unit(NAMES[i]));
+  var u=DP.slice(from,to).map(function(p){return p.ar});
   return '<div class="inner"><div class="txt"><div class="ink gold">'
-   +(first?'<span class="bs">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>':'')
+   +(first?'<span class="bs">'+CP[0].ar+'</span>':'')
    +u.join(SEP)+'</div></div></div>';
 }
 var LOGO='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'
@@ -100,10 +92,10 @@ var LOGO='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'
 var PAGES=[
  {theme:"t-maroon",html:function(){return '<div class="inner cover">'
   +'<div class="orn">'+G('❖ ✦ ❖ ✦ ❖')+'</div>'
-  +'<div class="bs" style="font-size:1.05em">'+G('بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ')+'</div>'
+  +'<div class="bs" style="font-size:1.05em">'+G(CP[0].ar)+'</div>'
   +'<div class="logo">'+LOGO+'</div>'
   +'<div class="en">'+G('DUROOD E AARIFEEN')+'</div>'
-  +'<div class="frame"><span class="ar">'+G('اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ')+'</span></div>'
+  +'<a class="frame" href="reader.html" style="text-decoration:none"><span class="ar" style="font-size:1.1em">'+G('پڙهو  ·  Read  ·  اقرأ')+'</span></a>'
   +'<div class="orn">'+G('❖ ✦ ❖ ✦ ❖')+'</div>'
   +'</div>'}},
  {theme:"t-navy",html:function(){return '<div class="inner">'
@@ -138,8 +130,7 @@ var PAGES=[
  {theme:"t-emerald",html:function(){return duroodPage(12,15)}},
  {theme:"t-emerald",html:function(){return duroodPage(15,18)}},
  {theme:"t-maroon",html:function(){return '<div class="inner"><div class="txt"><div class="ink gold">'
-  +'صَلَّى اللَّهُ عَلَيْهِ وَعَلَى آلِهِ وَأَصْحَابِهِ وَأَزْوَاجِهِ وَذُرِّيَّتِهِ وَأَهْلِ بَيْتِهِ وَرَضِيَ اللَّهُ عَنْ كُلِّ الصَّحَابَةِ أَجْمَعِينَ'
-  +SEP+'يَا رَبِّ صَلِّ وَسَلِّمْ دَائِمًا أَبَدًا عَلَى حَبِيبِكَ خَيْرِ الْخَلْقِ كُلِّهِمِ'
+  +CP[19].ar+SEP+CP[20].ar
   +'</div></div></div>'}}
 ];
 
