@@ -30,9 +30,12 @@ h1{margin:0;font-size:19px;font-weight:700;font-family:"NastaliqLocal","Noto Nas
 .tools button.on{background:var(--line);color:var(--bg)}
 .go{font-family:"NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:1.8}
 .banner{margin:8px 8px 0;border:1.5px dashed var(--warn);color:var(--warn);border-radius:10px;padding:6px 10px;font:700 14px "NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:2}
+/* logo */
+.logo{text-align:center;margin:2px 0 10px}
+.logo img{width:min(78%,340px);height:auto;filter:drop-shadow(0 3px 6px #0005)}
 main{max-width:820px;margin:0 auto;padding:12px 10px calc(30px + env(safe-area-inset-bottom))}
 /* traditional double-line manuscript frame */
-.frame{border:7px double var(--line);background:var(--paper);padding:6px 4px;border-radius:2px;box-shadow:0 2px 10px #0003}
+.frame{border:7px double var(--line);background:var(--paper);padding:6px 4px;border-radius:2px;box-shadow:0 2px 10px #0003,inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px #c9a227}
 .p{position:relative;padding:14px 10px 12px;border-bottom:1.5px solid var(--line)}
 .p:last-child{border-bottom:0}
 .no{position:absolute;top:6px;right:6px;font:700 12px sans-serif;color:var(--soft);border:1.2px solid var(--soft);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
@@ -40,10 +43,13 @@ main{max-width:820px;margin:0 auto;padding:12px 10px calc(30px + env(safe-area-i
 .star.on{color:#d4a017}
 .ar{font-size:var(--fs);line-height:2.05;text-align:center;font-weight:700;margin:14px 0 4px}
 .ar.big{font-size:calc(var(--fs)*1.1)}
-.sd{font-family:"NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:calc(var(--fs)*.62);line-height:2.5;text-align:center;color:var(--ink);margin:2px 6px 4px;border-top:1px dotted var(--soft);padding-top:6px}
+.lab{display:flex;align-items:center;gap:8px;margin:6px 6px 0;color:#a77c12;font:700 14px "NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;line-height:1.8}
+.lab::before,.lab::after{content:"";flex:1;border-top:1.6px solid #c9a227}
+body.m-ar .lab,body.m-sd .lab{display:none}
+.sd{font-family:"NastaliqLocal","Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-size:calc(var(--fs)*.62);line-height:2.5;text-align:center;color:var(--ink);margin:0 6px 4px;padding-top:2px}
 body.m-ar .sd{display:none}
 body.m-sd .ar{display:none}
-body.m-sd .sd{border-top:0;font-size:calc(var(--fs)*.7);margin-top:12px}
+body.m-sd .sd{font-size:calc(var(--fs)*.7);margin-top:12px}
 .q{border-bottom:2px dotted var(--warn);cursor:pointer}
 .note-btn{display:inline-block;margin:2px auto 0;border:1px solid var(--warn);color:var(--warn);background:transparent;border-radius:8px;font:700 12px sans-serif;padding:3px 8px}
 .notes{display:none;margin:6px 4px 0;border:1px solid var(--warn);border-radius:8px;padding:6px 10px;font:13px/1.7 sans-serif;color:var(--warn);text-align:left;direction:ltr}
@@ -72,7 +78,7 @@ body.m-sd .sd{border-top:0;font-size:calc(var(--fs)*.7);margin-top:12px}
   </div>
 </header>
 <div class="banner" id="banner" hidden>مسودو: عربي متن جي تصديق اڃا مڪمل نه ٿي آهي. ⚠ سان نشان ٿيل لفظن کي اصل ڪتاب سان ڏسو.</div>
-<main><div class="frame" id="list"></div></main>
+<main><div class="logo"><img src="logo.png" alt="درودِ عارفين — DUROOD-E-AARIFEEN" onerror="this.parentNode.style.display='none'"></div><div class="frame" id="list"></div></main>
 <script src="content.js"></script>
 <script>
 var C=window.CONTENT, KEY="durood_reader_v1";
@@ -104,7 +110,7 @@ function render(){
       +'<span class="no">'+(p.id+1)+'</span>'
       +'<button class="star'+(isBm?' on':'')+'" data-bm="'+p.id+'" aria-label="bookmark">'+(isBm?'★':'☆')+'</button>'
       +'<div class="ar'+(p.kind==="bismillah"?' big':'')+'" lang="ar">'+arHTML(p)+'</div>'
-      +'<div class="sd" lang="sd">'+esc(p.sd)+'</div>'
+      +'<div class="lab">ترجمو</div><div class="sd" lang="sd">'+esc(p.sd)+'</div>'
       +(p.flags.length?'<div class="center"><button class="note-btn" data-n="'+p.id+'">⚠ verify ('+p.flags.length+')</button></div><div class="notes" id="n'+p.id+'">'+notesHTML(p)+'</div>':'')
       +'</section>';
   });

@@ -146,14 +146,15 @@ The earlier app text was typed from the screenshots without this verification an
 
 ## Not from the manuscript
 
-The 'fazilat' pages of the book view (Quran 33:56, Sahih Muslim, Tirmidhi, Bukhari, 3:31, 4:69) were added by the assistant earlier from general knowledge, **not** from the supplied manuscript. Items 4, 5 and 7 contain assistant-written explanatory sentences. They should be reviewed by a scholar or removed.
+Earlier versions of the book view contained two 'fazilat' pages (Quran 33:56, Sahih Muslim, Tirmidhi, Bukhari, 3:31, 4:69 plus explanatory sentences) and a cover line 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ'. They were added by the assistant, not taken from the supplied manuscript. They have been **removed** from the app. Any virtues text must be supplied with a verified source before it is added.
 
 ## Sindhi translation notes
 
-- Translated passage by passage (21 passages). Names of the Prophet ﷺ in each passage are given in Sindhi script as names; no extra meanings were added.
+- Translated passage by passage (21 passages). Each name of the Prophet ﷺ is given in Sindhi script followed by its plain dictionary meaning in brackets (lexical gloss only; no religious claim added).
 - The honorific ﷺ appears in Sindhi text after 'محمد'; it is not in the printed Arabic.
 - Passages containing flagged Arabic (F1, F5, F7, F8) are translated conditionally: passage 12 keeps the printed 'تَذِير'; passage 21 translates the evident sense of the couplet.
 - Needs review by a native Sindhi speaker of the Ahl-e-Sunnat tradition.
+
 
 ## Pass log
 
@@ -161,10 +162,15 @@ The 'fazilat' pages of the book view (Quran 33:56, Sahih Muslim, Tirmidhi, Bukha
 |---|---|---|
 | 1 | Transcribed all 37 lines (pages 3, 4, 5) from 2.5x zoomed crops of the supplied screenshots | done |
 | 2 | Re-compared each word against the crop; marked every doubtful letter/mark (flags above) | done, flags remain |
-| 3 | Letter-by-letter (consonant) comparison against the text typed earlier from the first screenshot set | 17 of 18 durood passages identical; 1 difference: p4 line 7 `تذيرا` (F1) |
-| 4 | Second reading from the other screenshot set (same scan, different capture) of all flagged lines | confirmed F1, F2, F5, F7, F8, F9; other flags stay open |
-| 5 | Rendered the app and compared its on-screen text with the transcription | on-screen text equals the transcription exactly (21/21 passages; 1810 characters). Visual glyph comparison with the final Amiri/Nastaliq fonts could not be done in the build sandbox (fonts are bundled only by the CI build) — must be checked on a device |
+| 3 | Consonant-by-consonant comparison with the text typed earlier from the first screenshot set | 17 of 18 durood passages identical; 1 difference: p4 line 7 `تذيرا` (F1) |
+| 4 | Second reading of all flagged lines from the other screenshot set (same scan, different capture) | confirmed F1, F2, F5, F7, F8, F9; other flags stay open |
+| 5 | Rendered the app and compared the on-screen text with the transcription | on-screen Arabic equals the transcription exactly (21/21 passages). Visual comparison of glyphs with the final Amiri font must be done on a device |
+
+## Sindhi checks done
+- All 21 passages have a Sindhi translation, shown directly under the Arabic on the same page (book view) and card (reader).
+- Automatic orthography check: no Arabic kaf (ك), Persian kaf (ک), Persian yeh (ی) or alef maksura (ى) in Sindhi text (Sindhi ڪ and ي are enforced by the build).
+- Human check still required: Sindhi spelling and wording by a native Sindhi speaker (Ahl-e-Sunnat tradition). Status: PENDING.
 
 ## Final approval gate
 
-**NOT COMPLETE.** The module must not be marked verified or merged to `main` until a human has resolved every F-flag against the printed book (or a clearer scan). When done, set `status.arabic` to `"VERIFIED"` in `tools/build_content.py` and re-run it; the draft banner then disappears.
+**NOT COMPLETE.** Do not mark verified or merge to `main` until a human has resolved every F-flag against the printed book (or a clearer scan) and a native speaker has reviewed the Sindhi. Then set `status.arabic` to `"VERIFIED"` in `tools/build_content.py` and re-run it; the draft banner disappears.

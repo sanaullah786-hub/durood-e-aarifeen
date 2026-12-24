@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"LogoAr";font-weight:700;src:url("fonts/aref-ruqaa-700.woff2") format("woff2")}
+@font-face{font-family:"LogoLat";font-weight:600;src:url("fonts/cinzel-600.woff2") format("woff2")}
+html,body{margin:0;background:transparent}
+svg{display:block}
+.ar{font-family:"LogoAr","Aref Ruqaa","Amiri","FreeSerif",serif;font-weight:700}
+.lat{font-family:"LogoLat","Cinzel","FreeSerif",serif;font-weight:600}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+var v=new URLSearchParams(location.search).get("v")||"lockup";
+var NS="http://www.w3.org/2000/svg";
+function badge(){ // drawn in a 1024x1024 box, centred at 512,512
+  var g='';
+  g+='<circle cx="512" cy="512" r="496" fill="none" stroke="url(#gold)" stroke-width="16"/>';
+  g+='<circle cx="512" cy="512" r="478" fill="url(#em)"/>';
+  g+='<circle cx="512" cy="512" r="462" fill="none" stroke="url(#gold)" stroke-width="3"/>';
+  // ornamental ring: 48 gold lozenges + dots
+  for(var i=0;i<48;i++){var a=i*Math.PI*2/48,r=436,x=512+r*Math.cos(a),y=512+r*Math.sin(a);
+    g+='<g transform="translate('+x+' '+y+') rotate('+(i*7.5)+')"><path d="M0,-13 L7,0 L0,13 L-7,0Z" fill="url(#gold)"/></g>';
+    var b=a+Math.PI/48,x2=512+r*Math.cos(b),y2=512+r*Math.sin(b);
+    g+='<circle cx="'+x2+'" cy="'+y2+'" r="3.2" fill="#f2cf6a"/>';}
+  g+='<circle cx="512" cy="512" r="408" fill="none" stroke="url(#gold)" stroke-width="3"/>';
+  // eight-pointed star (two squares)
+  g+='<g fill="#06382a" fill-opacity=".55" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round">'
+    +'<rect x="212" y="212" width="600" height="600" transform="rotate(0 512 512)"/>'
+    +'<rect x="212" y="212" width="600" height="600" transform="rotate(45 512 512)"/></g>';
+  g+='<circle cx="512" cy="512" r="262" fill="url(#em2)" stroke="url(#gold)" stroke-width="9"/>';
+  g+='<circle cx="512" cy="512" r="246" fill="none" stroke="#f2cf6a" stroke-width="2" stroke-dasharray="3 9"/>';
+  // cardinal finials
+  [[512,60],[512,964],[60,512],[964,512]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="url(#gold)" stroke="#5a3a05" stroke-width="2"/>'});
+  // calligraphy
+  g+='<g filter="url(#sh)"><text class="ar" x="512" y="505" text-anchor="middle" font-size="176" fill="url(#gold)" direction="rtl">درودِ</text>'
+    +'<text class="ar" x="512" y="672" text-anchor="middle" font-size="176" fill="url(#gold)" direction="rtl">عارفين</text></g>';
+  return g;
+}
+var defs='<defs>'
+ +'<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#e3ad2c"/><stop offset="1" stop-color="#8f5e0a"/></linearGradient>'
+ +'<radialGradient id="em" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#17a273"/><stop offset=".6" stop-color="#0b6446"/><stop offset="1" stop-color="#04301f"/></radialGradient>'
+ +'<radialGradient id="em2" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#0f7d57"/><stop offset="1" stop-color="#05382a"/></radialGradient>'
+ +'<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter>'
+ +'</defs>';
+var svg;
+if(v==="lockup"){
+  svg='<svg xmlns="'+NS+'" width="1024" height="1180" viewBox="0 0 1024 1180">'+defs+badge()
+   +'<g filter="url(#sh)"><rect x="132" y="1018" width="760" height="124" rx="30" fill="url(#em2)" stroke="url(#gold)" stroke-width="8"/>'
+   +'<rect x="146" y="1032" width="732" height="96" rx="20" fill="none" stroke="#f2cf6a" stroke-width="2"/></g>'
+   +'<text class="lat" x="512" y="1102" text-anchor="middle" font-size="58" textLength="640" lengthAdjust="spacingAndGlyphs" fill="url(#gold)">DUROOD-E-AARIFEEN</text></svg>';
+}else if(v==="badge"){
+  svg='<svg xmlns="'+NS+'" width="1024" height="1024" viewBox="0 0 1024 1024">'+defs+badge()+'</svg>';
+}else{ // launcher variants
+  var s={icon:.86,round:.86,fg:.60}[v];
+  var bg=v==="icon"?'<rect width="1024" height="1024" rx="230" fill="#0a4f38"/>':v==="round"?'<circle cx="512" cy="512" r="512" fill="#0a4f38"/>':'';
+  var t=(1-s)*512;
+  svg='<svg xmlns="'+NS+'" width="1024" height="1024" viewBox="0 0 1024 1024">'+defs+bg+'<g transform="translate('+t+' '+t+') scale('+s+')">'+badge()+'</g></svg>';
+}
+document.getElementById("root").innerHTML=svg;
+</script></body></html>

@@ -1,15 +1,14 @@
-# Test report (automated, headless Chromium 360x740)
+# Test report (automated, headless Chromium)
 
-| Test | Result |
-|---|---|
-| Rendered Arabic equals transcription (21 passages) | pass |
-| Manuscript line stream equals rendered Arabic (1810 characters) | pass |
-| Arabic / Sindhi / both modes switch | pass |
-| Day / night mode | pass (screenshots) |
-| Bookmark stored, bookmark-only view | pass |
-| Continue reading restores last passage after reload | pass (passage 12) |
-| External network requests while reading | 0 |
-| JavaScript errors (reader and book view) | 0 |
-| Small screen (360 px wide) layout | pass |
-| Tablet width | not tested |
-| Low-memory device / real fonts / real Android | NOT tested in this environment |
+Viewports: 320x568 (small), 360x740 (phone), 768x1024 (tablet).
+
+| Test | small | phone | tablet |
+|---|---|---|---|
+| Book view: every passage page shows Arabic AND Sindhi, nothing clipped (21 pages) | pass | pass | pass |
+| Reader: Sindhi visible under every Arabic passage (21 passages) | pass | pass | pass |
+| RTL (`dir=rtl` on page, Arabic and Sindhi blocks) | pass | pass | pass |
+| JavaScript errors | 0 | 0 | 0 |
+| Rendered Arabic equals the transcription (21 passages) | pass | pass | - |
+| Bookmarks, continue reading, modes, day/night, offline (0 network requests) | - | pass | - |
+
+Not tested here: real Android device, real Amiri/Nastaliq fonts (sandbox has none; screenshots use fallback fonts), low-memory devices.

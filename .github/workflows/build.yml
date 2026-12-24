@@ -5,6 +5,9 @@ on:
     branches: [main, master, manuscript-verification]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,6 +42,29 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
+
+      - name: Render logo and launcher icons (real fonts)
+        continue-on-error: true
+        run: |
+          mkdir -p tools/logo/fonts
+          cp "$(find node_modules/@fontsource/aref-ruqaa/files -name 'aref-ruqaa-arabic-700-normal.woff2' | head -1)" tools/logo/fonts/aref-ruqaa-700.woff2
+          cp "$(find node_modules/@fontsource/cinzel/files -name 'cinzel-latin-600-normal.woff2' | head -1)" tools/logo/fonts/cinzel-600.woff2
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node tools/logo/make_logo.js
+
+      - name: Commit rendered logo back to the branch
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/logo resources/android www/logo.png
+          git diff --cached --quiet || (git commit -m "Render logo and icons with real fonts [skip ci]" && git push)
+
+      - name: Apply launcher icons
+        run: |
+          if [ -d resources/android ]; then cp -r resources/android/* android/app/src/main/res/; fi
+          if [ -f android/app/src/main/res/values/ic_launcher_background.xml ]; then sed -i 's/#FFFFFF/#0A4F38/I' android/app/src/main/res/values/ic_launcher_background.xml; fi
 
       - name: Sync web assets
         run: npx cap sync android

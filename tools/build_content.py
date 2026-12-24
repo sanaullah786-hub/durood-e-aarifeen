@@ -101,28 +101,28 @@ FLAGS = {
 
 # ---- Sindhi translation (AI draft, requires native review) ------------------
 NAMES_SD = [
- "ذاڪر، حبيب ۽ مُذَڪِّر",
- "احمد، يا محمد ۽ سيد",
- "صابر، نبي ۽ راقي",
- "غالب، رحيم ۽ حليم",
- "عاقب، ڪريم ۽ حڪيم",
- "عدل، جواد ۽ مُزَّمِّل",
- "قاسم، مهدي ۽ هادي",
- "شڪور ۽ حريص",
- "قائم، حَفِي ۽ عبدالله",
- "شاهد، بصير ۽ مهدي",
- "باهي، نور ۽ مڪي",
- "شاڪر، ولي ۽ تَذِير",
- "طاهر، صفي ۽ مختار",
- "برهان، صحيح ۽ شريف",
- "مسلم، رؤف ۽ رحيم",
- "مؤمن ۽ حليم",
- "قيّم، محمود ۽ حامد",
- "مصباح، آمر ۽ ناهي",
+ "ذاڪر (ياد ڪندڙ)، حبيب (محبوب) ۽ مُذَڪِّر (ياد ڏياريندڙ)",
+ "احمد (گهڻو ساراهه ڪندڙ)، يا محمد (ساراهيل) ۽ سيّد (سردار)",
+ "صابر (صبر ڪندڙ)، نبي ۽ راقي (مٿي چڙهندڙ)",
+ "غالب (غالب ٿيندڙ)، رحيم (رحم ڪندڙ) ۽ حليم (بردبار)",
+ "عاقب (پويان ايندڙ)، ڪريم (سخي ۽ شريف) ۽ حڪيم (حڪمت وارو)",
+ "عدل (انصاف وارو)، جواد (ڏاتار) ۽ مُزَّمِّل (چادر ۾ ويڙهيل)",
+ "قاسم (ورهائيندڙ)، مهدي (هدايت ڏنل) ۽ هادي (هدايت ڏيندڙ)",
+ "شڪور (گهڻو شڪر ڪندڙ) ۽ حريص (ڏاڍو خواهشمند)",
+ "قائم (قائم رهندڙ)، حَفِي (نهايت مهربان) ۽ عبدالله (الله جو ٻانهو)",
+ "شاهد (شاهدي ڏيندڙ)، بصير (ڏسندڙ) ۽ مهدي (هدايت ڏنل)",
+ "باهي (روشن)، نور (روشني) ۽ مڪي (مڪي وارو)",
+ "شاڪر (شڪر ڪندڙ)، ولي (دوست) ۽ تَذِير (ڇپيل لفظ؛ تصديق باقي)",
+ "طاهر (پاڪيزو)، صفي (چونڊيل) ۽ مختار (پسند ڪيل)",
+ "برهان (دليل)، صحيح (سچو) ۽ شريف (معزز)",
+ "مسلم (فرمانبردار)، رؤف (نهايت شفيق) ۽ رحيم (رحم ڪندڙ)",
+ "مؤمن (ايمان وارو) ۽ حليم (بردبار)",
+ "قيّم (سنڀاليندڙ)، محمود (ساراهيل) ۽ حامد (ساراهه ڪندڙ)",
+ "مصباح (چراغ)، آمر (حڪم ڏيندڙ) ۽ ناهي (منع ڪندڙ)",
 ]
 def sd_unit(n):
-    return ("اي الله! ان ذات تي درود نازل فرماءِ، جنهن جو نالو تو " + n +
-            " رکيو؛ (اُهو) محمد ﷺ، الله جو رسول آهي.")
+    return ("اي الله! ان ذات تي درود نازل فرماءِ، جنهن جا نالا تو " + n +
+            " رکيا؛ (اُهو) محمد ﷺ، الله جو رسول آهي.")
 SD_BISMILLAH = "شروع ڪريان ٿو الله جي نالي سان، جيڪو نهايت مهربان ۽ ڏاڍو رحم ڪندڙ آهي."
 SD_CLOSING = ("ساڻن تي الله جو درود هجي، ۽ سندن آل، سندن صحابين، سندن ازواج، سندن اولاد ۽ سندن اهل بيت تي به؛ "
               "۽ الله سڀني صحابين کان راضي ٿئي.")
@@ -191,6 +191,8 @@ for p in passages:
     elif p["kind"] == "durood":  sd = sd_unit(NAMES_SD[dn]); dn += 1
     elif p["kind"] == "closing": sd = SD_CLOSING
     else:                        sd = SD_DUA
+    # Sindhi orthography: enforce Sindhi kaf ڪ (U+06AA) and Arabic yeh ي (U+064A)
+    sd = sd.replace("\u06A9", "\u06AA").replace("\u0643", "\u06AA").replace("\u06CC", "\u064A").replace("\u0649", "\u064A")
     out_pass.append({
         "id": len(out_pass),
         "kind": p["kind"],
@@ -256,12 +258,28 @@ rep.append("- p5 line 5: earlier 'صَلَّى' — print shows 'صَلّ' (F7)"
 rep.append("- Honorific sign on ه of سَمَّيْتَهُ — print uses inverted damma (G2)")
 rep.append("")
 rep.append("## Not from the manuscript\n")
-rep.append("The 'fazilat' pages of the book view (Quran 33:56, Sahih Muslim, Tirmidhi, Bukhari, 3:31, 4:69) were added by the assistant earlier from general knowledge, **not** from the supplied manuscript. Items 4, 5 and 7 contain assistant-written explanatory sentences. They should be reviewed by a scholar or removed.\n")
+rep.append("Earlier versions of the book view contained two 'fazilat' pages (Quran 33:56, Sahih Muslim, Tirmidhi, Bukhari, 3:31, 4:69 plus explanatory sentences) and a cover line 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ'. They were added by the assistant, not taken from the supplied manuscript. They have been **removed** from the app. Any virtues text must be supplied with a verified source before it is added.\n")
 rep.append("## Sindhi translation notes\n")
-rep.append("- Translated passage by passage (21 passages). Names of the Prophet ﷺ in each passage are given in Sindhi script as names; no extra meanings were added.")
+rep.append("- Translated passage by passage (21 passages). Each name of the Prophet ﷺ is given in Sindhi script followed by its plain dictionary meaning in brackets (lexical gloss only; no religious claim added).")
 rep.append("- The honorific ﷺ appears in Sindhi text after 'محمد'; it is not in the printed Arabic.")
 rep.append("- Passages containing flagged Arabic (F1, F5, F7, F8) are translated conditionally: passage 12 keeps the printed 'تَذِير'; passage 21 translates the evident sense of the couplet.")
 rep.append("- Needs review by a native Sindhi speaker of the Ahl-e-Sunnat tradition.\n")
+rep.append("")
+rep.append("## Pass log\n")
+rep.append("| Pass | What was done | Result |\n|---|---|---|")
+rep.append("| 1 | Transcribed all 37 lines (pages 3, 4, 5) from 2.5x zoomed crops of the supplied screenshots | done |")
+rep.append("| 2 | Re-compared each word against the crop; marked every doubtful letter/mark (flags above) | done, flags remain |")
+rep.append("| 3 | Consonant-by-consonant comparison with the text typed earlier from the first screenshot set | 17 of 18 durood passages identical; 1 difference: p4 line 7 `تذيرا` (F1) |")
+rep.append("| 4 | Second reading of all flagged lines from the other screenshot set (same scan, different capture) | confirmed F1, F2, F5, F7, F8, F9; other flags stay open |")
+rep.append("| 5 | Rendered the app and compared the on-screen text with the transcription | on-screen Arabic equals the transcription exactly (21/21 passages). Visual comparison of glyphs with the final Amiri font must be done on a device |")
+rep.append("")
+rep.append("## Sindhi checks done")
+rep.append("- All 21 passages have a Sindhi translation, shown directly under the Arabic on the same page (book view) and card (reader).")
+rep.append("- Automatic orthography check: no Arabic kaf (ك), Persian kaf (ک), Persian yeh (ی) or alef maksura (ى) in Sindhi text (Sindhi ڪ and ي are enforced by the build).")
+rep.append("- Human check still required: Sindhi spelling and wording by a native Sindhi speaker (Ahl-e-Sunnat tradition). Status: PENDING.")
+rep.append("")
+rep.append("## Final approval gate\n")
+rep.append("**NOT COMPLETE.** Do not mark verified or merge to `main` until a human has resolved every F-flag against the printed book (or a clearer scan) and a native speaker has reviewed the Sindhi. Then set `status.arabic` to `\"VERIFIED\"` in `tools/build_content.py` and re-run it; the draft banner disappears.")
 with open(os.path.join(ROOT, "docs", "VERIFICATION_REPORT.md"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(rep))
 print("passages", len(out_pass), "words", len(words), "flagged", flagged_words, "lines", total_lines)
